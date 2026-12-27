@@ -48,7 +48,7 @@ let stats = createEmptyStats();
 let activity = [];
 let paused = false;
 let idle = false;
-let inputRates = { key: 0, click: 0, scroll: 0 };
+let pendingInputCounts = { key: 0, click: 0, scroll: 0 };
 let trackingError = '';
 let inputHookError = '';
 let persistenceError = '';
@@ -193,7 +193,6 @@ function getSnapshot() {
     stats: JSON.parse(JSON.stringify(stats)),
     activity: [...activity],
     currentWindow: currentWindow ? { ...currentWindow } : null,
-    rates: { ...inputRates },
     paused,
     idle,
     trackingError: inputHookError || trackingError,
@@ -314,17 +313,17 @@ function startInputHook() {
     if (!hookListenersRegistered) {
       uIOhook.on('keydown', () => {
         recordInput(stats, 'key');
-        inputRates.key += 1;
+        pendingInputCounts.key += 1;
         markStatsDirty();
       });
       uIOhook.on('mousedown', () => {
         recordInput(stats, 'click');
-        inputRates.click += 1;
+        pendingInputCounts.click += 1;
         markStatsDirty();
       });
       uIOhook.on('wheel', () => {
         recordInput(stats, 'scroll');
-        inputRates.scroll += 1;
+        pendingInputCounts.scroll += 1;
         markStatsDirty();
       });
       hookListenersRegistered = true;
@@ -453,9 +452,7 @@ async function updateTick() {
   const today = localDateKey();
   if (stats.date !== today) {
     if (!rolloverStats(today)) {
-      const ratesForSnapshot = { ...inputRates };
-      inputRates = { key: 0, click: 0, scroll: 0 };
-      sendSnapshotWithRates(ratesForSnapshot);
+      sendSnapshot();
       return;
     }
   }
@@ -484,29 +481,19 @@ async function updateTick() {
     activeTimeRemainderMs = 0;
   }
 
-  if (inputRates.key > 0) {
-    addActivity('keyboard', `${inputRates.key} keystroke${inputRates.key === 1 ? '' : 's'}`);
+  if (pendingInputCounts.key > 0) {
+    addActivity('keyboard', `${pendingInputCounts.key} keystroke${pendingInputCounts.key === 1 ? '' : 's'}`);
   }
-  if (inputRates.click > 0) {
-    addActivity('mouse', `${inputRates.click} mouse click${inputRates.click === 1 ? '' : 's'}`);
+  if (pendingInputCounts.click > 0) {
+    addActivity('mouse', `${pendingInputCounts.click} mouse click${pendingInputCounts.click === 1 ? '' : 's'}`);
   }
-  if (inputRates.scroll > 0) {
-    addActivity('scroll', `${inputRates.scroll} scroll event${inputRates.scroll === 1 ? '' : 's'}`);
+  if (pendingInputCounts.scroll > 0) {
+    addActivity('scroll', `${pendingInputCounts.scroll} scroll event${pendingInputCounts.scroll === 1 ? '' : 's'}`);
   }
 
-  const ratesForSnapshot = { ...inputRates };
-  inputRates = { key: 0, click: 0, scroll: 0 };
+  pendingInputCounts = { key: 0, click: 0, scroll: 0 };
   setTrayMenu();
-  sendSnapshotWithRates(ratesForSnapshot);
-}
-
-function sendSnapshotWithRates(rates) {
-  if (mainWindow && !mainWindow.isDestroyed()) {
-    mainWindow.webContents.send('tracker:snapshot', {
-      ...getSnapshot(),
-      rates
-    });
-  }
+  sendSnapshot();
 }
 
 function loadCachedAppIconsForTopApps() {

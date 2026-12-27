@@ -334,8 +334,7 @@ h1 {
 }
 
 .kpi-number-row {
-  justify-content: space-between;
-  gap: 7px;
+  justify-content: flex-start;
   margin-top: 15px;
 }
 
@@ -344,16 +343,6 @@ h1 {
   font-size: 30px;
   font-weight: 600;
   letter-spacing: -0.06em;
-}
-
-.rate-badge {
-  padding: 4px 7px;
-  border: 1px solid rgba(193, 165, 255, 0.2);
-  border-radius: 6px;
-  background: rgba(193, 165, 255, 0.08);
-  color: #d8c8ff;
-  font-size: 9px;
-  white-space: nowrap;
 }
 
 .kpi-footnote {

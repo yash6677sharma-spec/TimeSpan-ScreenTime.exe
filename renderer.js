@@ -272,16 +272,13 @@ function renderActivity(items) {
 
 function renderSnapshot(snapshot) {
   latestSnapshot = snapshot;
-  const { stats, rates, currentWindow } = snapshot;
+  const { stats, currentWindow } = snapshot;
   byId('active-app').textContent = currentWindow?.appName || 'No active window';
   byId('active-title').textContent = currentWindow?.title || 'Switch to an app to start tracking';
 
   byId('keystrokes-total').textContent = formatNumber(stats.totals.keystrokes);
   byId('clicks-total').textContent = formatNumber(stats.totals.clicks);
   byId('scrolls-total').textContent = formatNumber(stats.totals.scrolls);
-  byId('keystrokes-rate').textContent = `${rates.key} / sec`;
-  byId('clicks-rate').textContent = `${rates.click} / sec`;
-  byId('scrolls-rate').textContent = `${rates.scroll} / sec`;
 
   const badge = byId('tracking-badge');
   let state = 'live';
