@@ -6,7 +6,8 @@ const {
   Tray,
   nativeImage,
   powerMonitor,
-  ipcMain
+  ipcMain,
+  shell
 } = require('electron');
 const {
   createEmptyStats,
@@ -28,6 +29,7 @@ const MAX_ACTIVITY_ITEMS = 250;
 const MAX_CACHED_APP_ICONS = 128;
 const APP_NAME = 'TimeSpan';
 const APP_ID = 'com.timespan.tracker';
+const SOURCE_CODE_URL = 'https://github.com/yash6677sharma-spec/TimeSpan-ScreenTime.exe';
 const TRAY_ICON_DATA_URL =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAARElEQVR4nGNgoAWw2PvjPzZMkWaiDCGkCK88sc7Eqg6X5saeH/9BmKAhI8AAdIOobwA+Qwg6nxRDSEqNNMkPRGkmFQAA0ZL28S1vNCoAAAAASUVORK5CYII=';
 
@@ -576,6 +578,14 @@ function createWindow() {
   });
   mainWindow.removeMenu();
   mainWindow.setMenuBarVisibility(false);
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (url === SOURCE_CODE_URL) {
+      shell.openExternal(url).catch((error) => {
+        console.error(`Could not open TimeSpan source code: ${error.message}`);
+      });
+    }
+    return { action: 'deny' };
+  });
 
   mainWindow.loadFile(path.join(__dirname, 'index.html'));
   mainWindow.once('ready-to-show', () => {
