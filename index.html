@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050607" />
+    <title>TimeSpan</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./node_modules/chart.js/dist/chart.umd.js" defer></script>
+    <script src="./renderer.js" defer></script>
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="TimeSpan dashboard">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span class="brand-copy">
+            <strong>TimeSpan</strong>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <span id="tracking-badge" class="tracking-badge" data-state="live">
+            <span class="status-dot"></span>
+            <span id="tracking-label">Live tracking</span>
+          </span>
+          <button id="minimize-button" class="button button-quiet" type="button">
+            Minimize to tray
+          </button>
+          <button id="reset-button" class="button button-reset" type="button">
+            Reset today
+          </button>
+        </div>
+      </header>
+
+      <section class="welcome-row" aria-labelledby="page-heading">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL ACTIVITY DASHBOARD</p>
+          <h1 id="page-heading">A clearer view of your day.</h1>
+          <p id="today-label" class="subheading">Today’s focus, one second at a time.</p>
+        </div>
+        <div class="privacy-note">
+          <span class="privacy-icon" aria-hidden="true">◈</span>
+          <span>Private by design<br /><strong>Nothing leaves this computer</strong></span>
+        </div>
+      </section>
+
+      <section class="kpi-grid" aria-label="Today's totals">
+        <article class="card kpi-card active-card">
+          <div class="kpi-heading">
+            <span class="kpi-icon icon-cyan">◉</span>
+            <span class="kpi-label">ACTIVE WINDOW</span>
+            <span class="live-indicator">NOW</span>
+          </div>
+          <strong id="active-app" class="active-app">Waiting for a window…</strong>
+          <p id="active-title" class="active-title">The name of your open app will appear here</p>
+        </article>
+        <article class="card kpi-card">
+          <div class="kpi-heading">
+            <span class="kpi-icon icon-violet">⌨</span>
+            <span class="kpi-label">KEYSTROKES</span>
+          </div>
+          <div class="kpi-number-row">
+            <strong id="keystrokes-total" class="kpi-number">0</strong>
+            <span id="keystrokes-rate" class="rate-badge">0 / sec</span>
+          </div>
+          <p class="kpi-footnote">Counted, never recorded</p>
+        </article>
+        <article class="card kpi-card">
+          <div class="kpi-heading">
+            <span class="kpi-icon icon-cyan">⌁</span>
+            <span class="kpi-label">MOUSE CLICKS</span>
+          </div>
+          <div class="kpi-number-row">
+            <strong id="clicks-total" class="kpi-number">0</strong>
+            <span id="clicks-rate" class="rate-badge">0 / sec</span>
+          </div>
+          <p class="kpi-footnote">Clicks across all apps</p>
+        </article>
+        <article class="card kpi-card">
+          <div class="kpi-heading">
+            <span class="kpi-icon icon-green">↕</span>
+            <span class="kpi-label">SCROLLS</span>
+          </div>
+          <div class="kpi-number-row">
+            <strong id="scrolls-total" class="kpi-number">0</strong>
+            <span id="scrolls-rate" class="rate-badge">0 / sec</span>
+          </div>
+          <p class="kpi-footnote">Wheel and trackpad events</p>
+        </article>
+      </section>
+
+      <section class="card chart-card" aria-labelledby="chart-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TIME SPENT</p>
+            <h2 id="chart-heading">Hourly screen time</h2>
+          </div>
+          <span id="active-time-total" class="section-total">0m active today</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="hourly-chart" role="img" aria-label="Active screen time by hour"></canvas>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="card apps-card" aria-labelledby="apps-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">WHERE YOUR TIME GOES</p>
+              <h2 id="apps-heading">Most-used apps</h2>
+            </div>
+            <span id="app-count" class="count-pill">0 apps</span>
+          </div>
+          <div id="apps-list" class="apps-list">
+            <div class="empty-state">
+              <span class="empty-icon" aria-hidden="true">◷</span>
+              <strong>Your app list is getting ready</strong>
+              <span>Use your computer for a little while and your apps will show up here.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card activity-card" aria-labelledby="activity-heading">
+          <div class="section-heading activity-heading">
+            <div>
+              <p class="eyebrow">THE LITTLE THINGS YOU DID</p>
+              <h2 id="activity-heading">Activity stream</h2>
+            </div>
+            <button id="clear-log-button" class="text-button" type="button">Clear log</button>
+          </div>
+          <div class="activity-controls">
+            <div id="activity-filters" class="filter-tabs" role="tablist" aria-label="Activity type">
+              <button class="filter-tab is-selected" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button class="filter-tab" type="button" data-filter="window" role="tab" aria-selected="false">Window</button>
+              <button class="filter-tab" type="button" data-filter="keyboard" role="tab" aria-selected="false">Keyboard</button>
+              <button class="filter-tab" type="button" data-filter="mouse" role="tab" aria-selected="false">Mouse</button>
+              <button class="filter-tab" type="button" data-filter="scroll" role="tab" aria-selected="false">Scroll</button>
+            </div>
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="activity-search" type="search" placeholder="Search activity…" autocomplete="off" />
+            </label>
+          </div>
+          <div id="activity-list" class="activity-list" aria-live="polite">
+            <div class="empty-state activity-empty">
+              <span class="empty-icon" aria-hidden="true">✦</span>
+              <strong>Nothing to show just yet</strong>
+              <span>When you switch apps or use your keyboard, a tiny summary appears here.</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer-note">
+        <span class="footer-dot"></span>
+        <span>TimeSpan counts activity; it never saves the letters you type.</span>
+        <span id="save-status" class="save-status">Saved on this computer</span>
+      </footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

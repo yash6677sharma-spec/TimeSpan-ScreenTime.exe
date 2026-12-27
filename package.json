@@ -1,0 +1,66 @@
+{
+  "name": "timespan",
+  "version": "1.0.0",
+  "description": "A private, local screen-time and input-count dashboard.",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "node launch.js",
+    "rebuild:native": "electron-rebuild -f -w uiohook-napi",
+    "package:win": "electron-builder --win nsis --x64",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "chart.js": "^4.6.4",
+    "get-windows": "^10.0.0",
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "allowScripts": {
+    "uiohook-napi@1.5.5": true,
+    "get-windows@10.0.0": true
+  },
+  "build": {
+    "appId": "com.timespan.tracker",
+    "productName": "TimeSpan",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "!**/.claude{,/**/*}",
+      "!**/test{,/**/*}",
+      "!README.md",
+      "!TimeSpan-Project-Guide.pdf",
+      "!skills-lock.json",
+      "!launch.js",
+      "!assets/timespan-icon.png",
+      "!assets/timespan.ico"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/timespan.ico",
+        "to": "timespan.ico"
+      }
+    ],
+    "win": {
+      "icon": "assets/timespan.ico",
+      "target": "nsis",
+      "artifactName": "TimeSpan-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TimeSpan",
+      "installerIcon": "assets/timespan.ico",
+      "uninstallerIcon": "assets/timespan.ico",
+      "installerHeaderIcon": "assets/timespan.ico"
+    }
+  }
+}

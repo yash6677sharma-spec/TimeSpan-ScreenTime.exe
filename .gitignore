@@ -1,0 +1,14 @@
+node_modules/
+release/
+.claude/
+test/
+skills-lock.json
+TimeSpan-Project-Guide.pdf
+
+# Keep local activity and app-path data out of source control.
+stats.json
+stats.json.tmp
+app-paths.json
+history/
+
+*.log
