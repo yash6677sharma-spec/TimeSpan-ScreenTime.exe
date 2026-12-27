@@ -16,12 +16,23 @@
   <body>
     <main class="dashboard">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="TimeSpan dashboard">
-          <span class="brand-mark" aria-hidden="true">T</span>
-          <span class="brand-copy">
-            <strong>TimeSpan</strong>
-          </span>
-        </a>
+        <div class="brand">
+          <strong class="brand-title">TimeSpan</strong>
+          <p class="brand-byline">
+            <span>Developed by</span>
+            <a
+              href="https://github.com/yash6677sharma-spec"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Yash</a>
+            <span aria-hidden="true">|</span>
+            <a
+              href="https://github.com/yash6677sharma-spec/TimeSpan-ScreenTime.exe"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Source Code</a>
+          </p>
+        </div>
         <div class="topbar-actions">
           <span id="tracking-badge" class="tracking-badge" data-state="live">
             <span class="status-dot"></span>
@@ -159,19 +170,6 @@
         <span class="footer-dot"></span>
         <span>TimeSpan counts activity; it never saves the letters you type.</span>
         <span id="save-status" class="save-status">Saved on this computer</span>
-      </footer>
-
-      <footer class="project-credit">
-        <strong class="project-credit-title">TimeSpan</strong>
-        <p class="project-credit-byline">
-          <span>Developed by Yash</span>
-          <span aria-hidden="true">|</span>
-          <a
-            href="https://github.com/yash6677sharma-spec/TimeSpan-ScreenTime.exe"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Source Code</a>
-        </p>
       </footer>
     </main>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
