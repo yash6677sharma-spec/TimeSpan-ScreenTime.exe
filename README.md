@@ -1,7 +1,6 @@
 # TimeSpan
 
-TimeSpan is a Windows desktop app that helps you understand how you spend time
-on your computer. Use it to see which apps take your time, when you are active,
+TimeSpan is a Windows desktop app that helps you track activity on your computer. Use it to see which apps take your time, when you are active,
 and general keyboard, mouse, and scroll totals. It never saves what you type.
 
 ![TimeSpan screen-time dashboard](assets/timespan-dashboard.png)
@@ -55,39 +54,7 @@ and general keyboard, mouse, and scroll totals. It never saves what you type.
   use. Window titles may contain private information.
 - Input totals are stored, but typed characters and specific keys are not.
 - The activity stream exists only in memory and is cleared when the app closes.
-- App icon images are loaded locally and are not downloaded or saved.
-- The **Yash** and **Source Code** links open GitHub only when clicked.
 
-## ▶️ Run from Source
-
-Install Node.js and npm, then run these commands from the project folder:
-
-```powershell
-npm install
-npm run rebuild:native
-npm start
-```
-
-`npm start` launches TimeSpan separately, so you can close PowerShell while the
-app continues running in the tray. Closing the dashboard hides it; choose
-**Open Dashboard** from the tray to show it again.
-
-## 📦 Build a Windows Installer
-
-Quit TimeSpan from the tray before rebuilding; a running app can keep its
-native input module locked.
-
-```powershell
-npm install
-npm run rebuild:native
-npm run package:win
-```
-
-The installer is created at `release/TimeSpan-Setup-1.0.0.exe` and adds Start
-Menu and desktop shortcuts. It is not code-signed, so Windows may show a
-publisher warning. If the native module cannot compile, install Visual Studio
-Build Tools with the **Desktop development with C++** workload and run the
-rebuild command again.
 
 ## 🗂 Project Files
 
